@@ -25,6 +25,33 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
 
+/404.html
+  X-Robots-Tag: noindex, nofollow
+
+/
+  X-Robots-Tag: index, follow
+
+/collections/*
+  X-Robots-Tag: index, follow
+
+/designs/*
+  X-Robots-Tag: index, follow
+
+/products/*
+  X-Robots-Tag: index, follow
+
+/gifts/*
+  X-Robots-Tag: index, follow
+
+/themes/*
+  X-Robots-Tag: index, follow
+
+/rooms/*
+  X-Robots-Tag: index, follow
+
+/sitemap/*
+  X-Robots-Tag: index, follow
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

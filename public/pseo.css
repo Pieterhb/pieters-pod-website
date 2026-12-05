@@ -813,6 +813,16 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 @media (max-width: 640px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .pseo-h1, .pseo-intro, .pseo-closing, .card-title, .guide-card-text, .faq-question, .faq-answer, .section-index-h1, .sitemap-h1 {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
   .nav-links { display: none; }
 
   .top-nav {

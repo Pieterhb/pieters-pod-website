@@ -1822,21 +1822,17 @@ def render_nav(page, section):
 def render_breadcrumbs(page, section, canonical_url):
     section_label = section.replace("-", " ").title()
     return f"""<nav class="breadcrumb" aria-label="Breadcrumb">
-  <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
-      <meta itemprop="position" content="1">
+  <ol class="breadcrumb-list">
+    <li>
+      <a href="/"><span>Home</span></a>
     </li>
     <li class="breadcrumb-sep" aria-hidden="true">›</li>
-    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a href="/{section}/" itemprop="item"><span itemprop="name">{section_label}</span></a>
-      <meta itemprop="position" content="2">
+    <li>
+      <a href="/{section}/"><span>{section_label}</span></a>
     </li>
     <li class="breadcrumb-sep" aria-hidden="true">›</li>
-    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <span itemprop="name">{escape_html(page['breadcrumb_label'])}</span>
-      <link itemprop="item" href="{canonical_url}">
-      <meta itemprop="position" content="3">
+    <li>
+      <span>{escape_html(page['breadcrumb_label'])}</span>
     </li>
   </ol>
 </nav>"""
@@ -1951,9 +1947,16 @@ def render_jsonld(page, canonical_url, products):
         items.append({
             "@type": "ListItem",
             "position": idx,
-            "name": p["title"],
-            "url": p["url"],
-            "image": f"{SITE_URL}{p['img']}",
+            "item": {
+                "@type": "VisualArtwork",
+                "name": p["title"],
+                "url": p["url"],
+                "image": f"{SITE_URL}{p['img']}",
+                "creator": {
+                    "@type": "Person",
+                    "name": "Pieter"
+                }
+            }
         })
         
     faqs = get_page_faqs(page, products)
@@ -2022,6 +2025,8 @@ def render_jsonld(page, canonical_url, products):
                 "url": canonical_url,
                 "name": f"{page['title']} {SITE_TITLE_SUFFIX}",
                 "description": page["meta"],
+                "inLanguage": "en",
+                "mainEntity": {"@id": f"{canonical_url}#itemlist"},
                 "breadcrumb": {"@id": f"{canonical_url}#breadcrumb"},
                 "isPartOf": {"@id": f"{SITE_URL}/#website"},
                 "publisher": {"@id": f"{SITE_URL}/#organization"}
@@ -2217,16 +2222,13 @@ def render_section_index(section, section_pages, output_dir):
 <main class="section-index-main">
   <div class="section-index-hero">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
-          <meta itemprop="position" content="1">
+      <ol class="breadcrumb-list">
+        <li>
+          <a href="/"><span>Home</span></a>
         </li>
         <li class="breadcrumb-sep" aria-hidden="true">›</li>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <span itemprop="name">{section_label}</span>
-          <link itemprop="item" href="{canonical_url}">
-          <meta itemprop="position" content="2">
+        <li>
+          <span>{section_label}</span>
         </li>
       </ol>
     </nav>
@@ -2404,16 +2406,13 @@ def render_html_sitemap(all_pages, sections, base_output_dir):
 </header>
 <main class="sitemap-main">
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
-        <meta itemprop="position" content="1">
+    <ol class="breadcrumb-list">
+      <li>
+        <a href="/"><span>Home</span></a>
       </li>
       <li class="breadcrumb-sep" aria-hidden="true">›</li>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <span itemprop="name">Site Map</span>
-        <link itemprop="item" href="{canonical_url}">
-        <meta itemprop="position" content="2">
+      <li>
+        <span>Site Map</span>
       </li>
     </ol>
   </nav>
