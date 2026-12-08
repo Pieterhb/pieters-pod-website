@@ -2586,60 +2586,33 @@ def generate_sitemap(urls, all_pages, output_dir):
 
 
 def generate_robots(output_dir):
-    robots_content = f"""User-agent: *
+    robots_content = f"""# robots.txt for {SITE_URL}/
+# Default: allow search engines, AI search/fetchers, approved AI training
+# (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent),
+# and AhrefsBot / SemrushBot.
+User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
-# Explicitly allow major AI crawlers & search bots
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: Amzn-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
+# Block aggressive / bulk-dataset AI crawlers
+User-agent: Bytespider
+Disallow: /
 
 User-agent: CCBot
-Allow: /
+Disallow: /
 
-User-agent: Bytespider
-Allow: /
+# Block unnecessary commercial SEO / scraping crawlers
+User-agent: BLEXBot
+Disallow: /
 
-User-agent: meta-externalagent
-Allow: /
+User-agent: MJ12bot
+Disallow: /
 
-User-agent: FacebookBot
-Allow: /
+User-agent: DotBot
+Disallow: /
 
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
+User-agent: DataForSeoBot
+Disallow: /
 
 Sitemap: {SITE_URL}/sitemap.xml
 """
